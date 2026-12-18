@@ -1,23 +1,38 @@
-import { initLobby } from './network/lobby.js';
+import { LobbyManager } from './network/lobby.js';
+
+const lobby = new LobbyManager();
 
 document.addEventListener('DOMContentLoaded', () => {
+    const homeScreen = document.getElementById('home-screen');
+    const lobbyScreen = document.getElementById('lobby-screen');
     const createBtn = document.getElementById('create-btn');
     const joinBtn = document.getElementById('join-btn');
     const roomIdInput = document.getElementById('room-id');
+    const displayRoomId = document.getElementById('display-room-id');
 
-    createBtn.addEventListener('click', async () => {
-        const { roomId } = await initLobby();
-        alert(`Room created! Share this ID: ${roomId}`);
-        // Here we would transition to the game board
-    });
-
-    joinBtn.addEventListener('click', () => {
-        const roomId = roomIdInput.value;
-        if (roomId) {
-            alert(`Joining room: ${roomId}`);
-            // Here we would initialize the game with this ID
+    lobby.onStateChange((state) => {
+        if (state === 'LOBBY_JOINED') {
+            homeScreen.style.display = 'none';
+            lobbyScreen.style.display = 'block';
+        } else if (state === 'GAME_START') {
+            lobbyScreen.style.display = 'none';
+            document.getElementById('game-screen').style.display = 'block';
         }
     });
 
-    console.log('Lobby initialisé');
+    createBtn.addEventListener('click', async () => {
+        const id = await lobby.createRoom();
+        displayRoomId.innerText = id;
+        homeScreen.style.display = 'none';
+        lobbyScreen.style.display = 'block';
+    });
+
+    joinBtn.addEventListener('click', () => {
+        const roomId = roomIdInput.value.trim();
+        if (roomId) {
+            lobby.joinRoom(roomId);
+        } else {
+            alert('Please enter a Room ID');
+        }
+    });
 });
