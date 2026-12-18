@@ -6,6 +6,7 @@ export class LobbyManager {
         this.connection = null;
         this.isHost = false;
         this.onStateChangeCallback = null;
+        this.roomCode = null;
 
         this.peer.on('connection', (conn) => {
             this.connection = conn;
@@ -15,15 +16,15 @@ export class LobbyManager {
     }
 
     async createRoom() {
+        this.roomCode = Math.floor(100000 + Math.random() * 900000).toString();
+
+        // Close previous peer if exists and create new one with specific ID
+        this.peer.destroy();
+        this.peer = new Peer(this.roomCode);
+
+        this.isHost = true;
         return new Promise((resolve) => {
-            // Generate a 6-digit room code
-            const roomCode = Math.floor(100000 + Math.random() * 900000).toString();
-            this.isHost = true;
-            // In a real scenario, you'd use this code with a signalling server.
-            // With PeerJS, we'll use the generated peer ID as the room ID for now,
-            // but we can map it or display our 6-digit code.
             this.peer.on('open', (id) => {
-                // Using the generated ID for now to ensure connection works
                 resolve(id);
             });
         });
