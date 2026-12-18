@@ -1,5 +1,5 @@
 export default {
-  base: process.env.VITE_BASE_PATH || '/',
+  base: '/multiplayer-games/',
   resolve: {
     alias: {
       '@': '/src',
