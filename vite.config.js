@@ -1,5 +1,5 @@
 export default {
-  base: './',
+  base: process.env.VITE_BASE_PATH || '/',
   resolve: {
     alias: {
       '@': '/src',
