@@ -3,10 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multiplayer Board Games</title>
+    <title>Arena | Multiplayer Board Games</title>
+    <style>
+        :root {
+            --canvas: #F9F7F2;
+            --ink: #1A1A1A;
+            --accent: #E65100;
+            --board: #2C3E50;
+        }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background-color: var(--canvas);
+            color: var(--ink);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            width: 100%;
+            max-width: 400px;
+            padding: 2rem;
+            text-align: center;
+        }
+        h1 { margin-bottom: 2rem; }
+        button, input {
+            width: 100%;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            border: 2px solid var(--ink);
+            border-radius: 4px;
+            font-size: 1rem;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: var(--ink);
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button.primary { background-color: var(--accent); border-color: var(--accent); }
+        .games-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .game-item {
+            border: 1px solid var(--ink);
+            padding: 1rem;
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
-    <div id="app"></div>
+    <div class="container">
+        <h1>Board Game Arena</h1>
+
+        <button id="create-btn" class="primary">Create New Game</button>
+
+        <p>— OR —</p>
+
+        <input type="text" id="room-id" placeholder="Enter Room ID">
+        <button id="join-btn">Join Game</button>
+
+        <div class="games-grid">
+            <div class="game-item">Chess</div>
+            <div class="game-item">Checkers</div>
+            <div class="game-item">Connect 4</div>
+            <div class="game-item">Tic-Tac-Toe</div>
+        </div>
+    </div>
     <script type="module" src="/src/main.js"></script>
 </body>
 </html>
