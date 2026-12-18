@@ -3,10 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Multiplayer Board Games</title>
-  <script type="module" crossorigin src="/multiplayer-games/assets/index-W8Qh3Upq.js"></script>
+    <title>Arena | Multiplayer Board Games</title>
+    <style>:root{--canvas:#f9f7f2;--ink:#1a1a1a;--accent:#e65100;--board:#2c3e50}body{background-color:var(--canvas);color:var(--ink);justify-content:center;align-items:center;min-height:100vh;margin:0;font-family:system-ui,-apple-system,sans-serif;display:flex}.container{text-align:center;width:100%;max-width:400px;padding:2rem}h1{margin-bottom:2rem}button,input{border:2px solid var(--ink);box-sizing:border-box;border-radius:4px;width:100%;margin:.5rem 0;padding:1rem;font-size:1rem}button{background-color:var(--ink);color:#fff;cursor:pointer;font-weight:700}button.primary{background-color:var(--accent);border-color:var(--accent)}button:disabled{cursor:not-allowed;background-color:#ccc;border-color:#ccc}.games-grid{grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem;display:grid}.game-item{border:1px solid var(--ink);cursor:pointer;padding:1rem}</style>
+  <script type="module" crossorigin src="/multiplayer-games/assets/index-BVUczwEY.js"></script>
 </head>
 <body>
-    <div id="app"></div>
+    <div id="home-screen" class="container">
+        <h1>Board Game Arena</h1>
+        <button id="create-btn" class="primary">Create New Game</button>
+        <p>— OR —</p>
+        <input type="text" id="room-id" placeholder="Enter Room ID">
+        <button id="join-btn">Join Game</button>
+        <div class="games-grid">
+            <div class="game-item">Chess</div>
+            <div class="game-item">Checkers</div>
+            <div class="game-item">Connect 4</div>
+            <div class="game-item">Tic-Tac-Toe</div>
+        </div>
+    </div>
+
+    <div id="lobby-screen" class="container" style="display: none;">
+        <h2>Lobby</h2>
+        <p>Room ID: <strong id="display-room-id"></strong></p>
+        <ul id="players-list"></ul>
+        <button id="start-game-btn" disabled>Waiting for opponent...</button>
+    </div>
+
+    <div id="game-screen" style="display: none;">
+        <!-- Le rendu du jeu ira ici -->
+    </div>
+
 </body>
 </html>
