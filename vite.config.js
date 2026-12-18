@@ -1,5 +1,5 @@
 export default {
-  base: '/multiplayer-games/',
+  base: './',
   resolve: {
     alias: {
       '@': '/src',
