@@ -23,14 +23,9 @@ jobs:
 
       - name: Build for GitHub Pages
         run: |
-          # Determine the repo name for base path
-          REPO_NAME=$(basename "$GITHUB_REPOSITORY")
-          if [ "$REPO_NAME" = "multiplayer-board-games" ]; then
-            export VITE_BASE_PATH=/multiplayer-board-games/
-          else
-            export VITE_BASE_PATH=/
-          fi
           npm run build
+        env:
+          VITE_BASE_PATH: /multiplayer-games/
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
