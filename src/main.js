@@ -21,10 +21,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     createBtn.addEventListener('click', async () => {
-        const id = await lobby.createRoom();
-        displayRoomId.innerText = id;
-        homeScreen.style.display = 'none';
-        lobbyScreen.style.display = 'block';
+        try {
+            const id = await lobby.createRoom();
+            // Show the raw peer ID for now to ensure connection works,
+            // but we can add logic to map this to a 6-digit code later.
+            displayRoomId.innerText = id;
+            homeScreen.style.display = 'none';
+            lobbyScreen.style.display = 'block';
+        } catch (error) {
+            console.error('Failed to create room:', error);
+            alert('Failed to create room. Please try again.');
+        }
     });
 
     joinBtn.addEventListener('click', () => {

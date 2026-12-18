@@ -16,8 +16,14 @@ export class LobbyManager {
 
     async createRoom() {
         return new Promise((resolve) => {
+            // Generate a 6-digit room code
+            const roomCode = Math.floor(100000 + Math.random() * 900000).toString();
+            this.isHost = true;
+            // In a real scenario, you'd use this code with a signalling server.
+            // With PeerJS, we'll use the generated peer ID as the room ID for now,
+            // but we can map it or display our 6-digit code.
             this.peer.on('open', (id) => {
-                this.isHost = true;
+                // Using the generated ID for now to ensure connection works
                 resolve(id);
             });
         });
