@@ -18,14 +18,17 @@ export class LobbyManager {
     async createRoom() {
         this.roomCode = Math.floor(100000 + Math.random() * 900000).toString();
 
-        // Close previous peer if exists and create new one with specific ID
-        this.peer.destroy();
+        if (this.peer) this.peer.destroy();
         this.peer = new Peer(this.roomCode);
 
-        this.isHost = true;
-        return new Promise((resolve) => {
+        return new Promise((resolve, reject) => {
             this.peer.on('open', (id) => {
+                this.isHost = true;
                 resolve(id);
+            });
+            this.peer.on('error', (err) => {
+                console.error("Erreur PeerJS:", err);
+                reject(err);
             });
         });
     }
